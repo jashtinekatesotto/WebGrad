@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HI LOVERRRR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Reset & Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --crimson-dark: #5c0612;
+            --crimson-main: #800f1e;
+            --crimson-light: #a81c2e;
+            --gold-bright: #ffd700;
+            --gold-metallic: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --gold-solid: #cda250;
+            --cream-bg: #fffdf9;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            font-family: 'Cinzel', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: radial-gradient(circle, #930000 0%, #610000 70%, #400000 100%);
+            position: relative;
+        }
+
+        /* Subtle dotted alignment grid */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- SCREEN 1: LANDING PAGE --- */
+        .landing-screen {
+            position: absolute;
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            width: 100%;
+            max-width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        /* Sparkle/Confetti Elements */
+        .sparkle-container {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            height: 150px;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #dbb347;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: floatSparkle 4s infinite ease-in-out;
+        }
+
+        .sparkle:nth-child(1) { left: 10%; top: 40%; font-size: 1.2rem; animation-delay: 0s; }
+        .sparkle:nth-child(2) { left: 25%; top: 10%; font-size: 2rem; animation-delay: 1.5s; }
+        .sparkle:nth-child(3) { left: 40%; top: 50%; font-size: 1.5rem; animation-delay: 0.7s; }
+        .sparkle:nth-child(4) { left: 55%; top: 20%; font-size: 2.2rem; animation-delay: 2.2s; }
+        .sparkle:nth-child(5) { left: 75%; top: 45%; font-size: 1.3rem; animation-delay: 1.1s; }
+        .sparkle:nth-child(6) { left: 90%; top: 15%; font-size: 1.8rem; animation-delay: 2.8s; }
+        .sparkle:nth-child(7) { left: 50%; top: 5%; font-size: 1rem; animation-delay: 0.3s; }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: #dbb347;
+            margin-bottom: 5px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(219, 179, 71, 0.3);
+            white-space: nowrap;
+            animation: fadeInGlow 2s ease-out forwards;
+        }
+
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            animation: fadeInYellow 1.5s ease-out 0.8s forwards;
+        }
+
+        @keyframes fadeInYellow {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .name-placeholder {
+            border-bottom: 2px solid rgba(219, 179, 71, 0.7);
+            padding-bottom: 2px;
+            display: inline-block;
+        }
+
+        .btn-wrapper {
+            position: relative;
+            display: inline-block;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease-out 1.5s forwards;
+        }
+
+        .btn-wrapper::before, .btn-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50px;
+            border: 1px solid rgba(219, 179, 71, 0.6);
+            pointer-events: none;
+            animation: pulseRing 3s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
+        }
+
+        .btn-wrapper::after {
+            animation-delay: 1.5s;
+        }
+
+        .btn {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #dbb347;
+            color: #400000;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(219, 179, 71, 0.2);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ebd17a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(219, 179, 71, 0.5);
+        }
+
+
+        /* --- SCREEN 2: LETTER PAGE (HIDDEN BY DEFAULT) --- */
+        .letter-screen {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            z-index: 20;
+            perspective: 1000px;
+            display: none; /* Controlled by JavaScript */
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+            padding: 20px;
+        }
+
+        .letter-card {
+            background-color: var(--cream-bg);
+            border: 4px double var(--gold-solid);
+            border-radius: 12px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(170, 119, 28, 0.1);
+            position: relative;
+            width: 100%;
+        }
+
+        /* Decorative Corner Borders */
+        .letter-card::before, .letter-card::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--gold-solid);
+        }
+
+        .letter-card::before {
+            top: 15px;
+            left: 15px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .letter-card::after {
+            bottom: 15px;
+            right: 15px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .cap-icon {
+            width: 60px;
+            height: auto;
+            margin-bottom: 15px;
+            filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.2));
+            animation: pulseGold 2s infinite alternate;
+        }
+
+        .letter-card h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--crimson-main);
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .sub-header {
+            font-family: 'Great Vibes', cursive;
+            color: var(--gold-solid);
+            font-size: 2.2rem;
+            margin-top: -5px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .line {
+            height: 1px;
+            background: var(--gold-solid);
+            flex-grow: 1;
+        }
+
+        .heart {
+            color: var(--crimson-main);
+            margin: 0 15px;
+            font-size: 1.2rem;
+            animation: beat 1s infinite alternate;
+        }
+
+        /* --- GRADUATE PHOTO STYLING --- */
+        .photo-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .graduate-photo {
+            width: 100%;
+            max-width: 380px;
+            height: auto;
+            border: 3px solid var(--gold-solid);
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .graduate-photo:hover {
+            transform: scale(1.02);
+        }
+
+        .letter-content {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1rem;
+            text-align: justify;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            max-height: 35vh; /* Adjusted to account for photo spacing */
+            overflow-y: auto; /* Makes paragraphs scrollable on small mobile screens */
+            padding-right: 5px;
+        }
+
+        /* Custom Scrollbar for Letter Content */
+        .letter-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .letter-content::-webkit-scrollbar-thumb {
+            background: var(--gold-solid);
+            border-radius: 10px;
+        }
+
+        .salutation {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: var(--crimson-main);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .paragraphs p {
+            margin-bottom: 20px;
+            text-indent: 20px;
+        }
+
+        .valediction {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--gold-solid);
+            text-align: right;
+            margin-top: 25px;
+            line-height: 1;
+        }
+
+        .signature {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: var(--crimson-main);
+            text-align: right;
+            margin-top: 5px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-action {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn-gold {
+            background: var(--gold-metallic);
+            border: none;
+            color: var(--crimson-dark);
+            padding: 12px 30px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Falling Hearts Overlay Container */
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+
+        /* --- STATE UTILITIES --- */
+        .screen-hidden {
+            opacity: 0 !important;
+            transform: translateY(-20px) !important;
+            pointer-events: none;
+        }
+
+        .screen-show {
+            display: block !important;
+        }
+
+
+        /* --- ANIMATION KEYFRAMES --- */
+        @keyframes floatSparkle {
+            0% { transform: translateY(20px) rotate(0deg); opacity: 0; }
+            30% { opacity: 0.8; text-shadow: 0 0 8px #fff; }
+            70% { opacity: 0.8; }
+            100% { transform: translateY(-40px) rotate(180deg); opacity: 0; }
+        }
+
+        @keyframes fadeInGlow {
+            0% { opacity: 0; transform: translateY(-15px); text-shadow: 0 0 0px rgba(219, 179, 71, 0); }
+            50% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 1; transform: translateY(0); text-shadow: 0 0 15px rgba(219, 179, 71, 0.5), 0 0 25px rgba(219, 179, 71, 0.2); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { opacity: 0.4; }
+            100% { transform: scale(1.3, 1.6); opacity: 0; }
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
+        @keyframes pulseGold {
+            0% { filter: drop-shadow(0 0 2px rgba(218,165,32,0.4)); }
+            100% { filter: drop-shadow(0 0 12px rgba(255,215,0,0.8)); }
+        }
+
+
+        /* --- RESPONSIVE LAYOUTS --- */
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto; 
+                align-items: flex-start;
+                padding-top: 40px;
+            }
+            .landing-screen {
+                position: relative;
+                top: 40px;
+            }
+            .title {
+                font-size: 2.8rem;
+                white-space: normal;
+            }
+            .subtitle {
+                font-size: 0.95rem;
+                letter-spacing: 2px;
+                line-height: 1.6;
+                margin-bottom: 35px;
+            }
+            .btn {
+                padding: 12px 28px;
+                font-size: 0.6rem;
+            }
+            .sparkle-container {
+                top: -80px;
+            }
+            .letter-screen {
+                position: relative;
+                top: 0;
+            }
+            .letter-card {
+                padding: 30px 20px;
+            }
+            .letter-card h1 { font-size: 1.4rem; }
+            .sub-header { font-size: 1.8rem; }
+            .graduate-photo { max-width: 100%; }
+            .letter-content { font-size: 0.95rem; max-height: 38vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sparkles" id="sparklesBox"></div>
+
+    <div class="landing-screen" id="landingScreen">
+        <div class="sparkle-container">
+            <span class="sparkle">✦</span>
+            <span class="sparkle">✧</span>
+            <span class="sparkle">★</span>
+            <span class="sparkle">✦</span>
+            <span class="sparkle">🎓</span>
+            <span class="sparkle">✧</span>
+            <span class="sparkle">★</span>
+        </div>
+
+        <h1 class="title">Happy Graduation, Beautiful!</h1>
+        <h2 class="subtitle">To My Lover: <span class="name-placeholder">Khrys Marielle C. Cabatay</span></h2>
+        
+        <div class="btn-wrapper">
+            <button class="btn" onclick="showLetter()">Read My Message</button>
+        </div>
+    </div>
+
+    <div class="letter-screen" id="letterScreen">
+        <article class="letter-card">
+            
+            <header class="header">
+                <svg class="cap-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L1 7L12 12L21.5 7.22V14.5H23V7L12 2Z" fill="#cda250"/>
+                    <path d="M19 10.15V17.5C19 19.43 15.87 21 12 21C8.13 21 5 19.43 5 17.5V10.15L12 14L19 10.15Z" fill="#aa771c"/>
+                </svg>
+                <h1>Happy Graduation</h1>
+                <div class="sub-header">To My Most Beautiful Graduate</div>
+            </header>
+
+            <div class="divider">
+                <div class="line"></div>
+                <div class="heart">♥</div>
+                <div class="line"></div>
+            </div>
+
+            <div class="photo-container">
+                <img src="images/Lover.jpg" alt="Cabatay, Khrys Marielle C. Graduation Photo" class="graduate-photo">
+            </div>
+
+            <main class="letter-content">
+                <div class="salutation">My Dearest, Lover</div>
+                
+                <div class="paragraphs">
+                    <p>
+                        Hi lover! eto na naman ako HAHAHAHA. G-graduate na ang baby kooo, grabe mahal i'm soooo proud of youuu!! We're so proud of you mahaaal! I'm happy for you my love; sa lahat ng na-achieve at napagdaanan mong hindi madali pero nakaya mo, kahit sobrang hirap ng mga pinagdaanan mo look at you now mahaaaal.
+                    </p>
+                    <p>
+                        I know super proud sayo si titoo hehe ang fav at bunso nyaaa, hay sobrang daming nagmamahal at proud na proud sayoo baby namin. Happy rin ako sa environment ng baby ko na grabe support mula una hanggang duloo, yung mga taong kasama at sumama sayo all throughout your journey; sa mga  magaganda at hindi magagandang nangyari sayo andyan sila.
+                    </p>
+                    <p>
+                        May panibago na namang journey ang babyyyy and this time kasama mo na ako, dagdag na ako sa mga taong naka-paligid sayo na walang hinangad kundi ang tagumpay mo. Nag paid off na lahat ng mga hirap na dinanas mo mahal, enjoy your day and congratulations gandaaaa! mahal na mahal kita and proud na proud ako sayoooo!! mwa
+                    </p>
+                </div>
+
+                <div class="valediction">With all my love,</div>
+                <div class="signature">Jash</div>
+            </main>
+
+            <footer class="footer-action">
+                <button class="btn-gold" onclick="celebrate()">Click for a Surprise</button>
+            </footer>
+
+        </article>
+    </div>
+
+    <script>
+        // Transition from Landing Page to the Romantic Letter
+        function showLetter() {
+            const landing = document.getElementById('landingScreen');
+            const letter = document.getElementById('letterScreen');
+            
+            // Fade out Screen 1
+            landing.classList.add('screen-hidden');
+            
+            // After fade completes, hide Screen 1 display entirely and activate Screen 2
+            setTimeout(() => {
+                landing.style.display = 'none';
+                letter.classList.add('screen-show');
+                
+                // Allow a tiny layout frame before triggering slide/fade in animation
+                setTimeout(() => {
+                    letter.style.opacity = '1';
+                    letter.style.transform = 'translateY(0)';
+                }, 50);
+            }, 800);
+        }
+
+        // Falling Hearts celebratory trigger
+        function celebrate() {
+            alert("💖 I am so incredibly proud of you, love! Happy Graduation! 🎓✨");
+            
+            const container = document.getElementById('sparklesBox');
+            for (let i = 0; i < 35; i++) {
+                const heartElement = document.createElement('div');
+                heartElement.innerHTML = '❤️';
+                heartElement.style.position = 'fixed';
+                heartElement.style.left = Math.random() * 100 + 'vw';
+                heartElement.style.top = '-20px';
+                heartElement.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartElement.style.transition = 'transform ' + (Math.random() * 2 + 2) + 's linear, opacity ' + (Math.random() * 2 + 2) + 's';
+                heartElement.style.pointerEvents = 'none';
+                heartElement.style.zIndex = '999';
+                
+                document.body.appendChild(heartElement);
+                
+                setTimeout(() => {
+                    heartElement.style.transform = 'translateY(105vh) rotate(' + (Math.random() * 360) + 'deg)';
+                    heartElement.style.opacity = '0';
+                }, 50);
+
+                setTimeout(() => {
+                    heartElement.remove();
+                }, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
